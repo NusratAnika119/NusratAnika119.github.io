@@ -53,10 +53,10 @@ nav .links a:hover{color:var(--ink)}
 .btn.main{background:var(--band);border-color:var(--band);color:#fff}
 .btn:hover{transform:translateY(-1px)}
 .pic{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--band)}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .pic svg{position:absolute;inset:0;width:100%;height:100%}
 .pic .mono{position:absolute;left:28px;bottom:24px;color:#fff;font-size:clamp(60px,9vw,104px);font-weight:300;letter-spacing:-.03em;line-height:1}
-.badge{position:absolute;right:16px;top:16px;background:#fff;color:#0a2540;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.badge{position:absolute;z-index:2;right:16px;top:16px;background:#fff;color:#0a2540;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 .badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.pic{max-width:420px;aspect-ratio:1/1}}
 </style>
@@ -95,7 +95,7 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="facts" aria-label="Highlights"><div class="wrap">
-  <div><b>3</b><span>peer-reviewed papers, one as first author</span></div>
+  <div><b>2</b><span>published papers (Springer), plus a first-author journal paper in review</span></div>
   <div><b>2+ yrs</b><span>as a software engineer in industry</span></div>
   <div><b>MSc</b><span>Cloud-Based Services and Operations, OsloMet 2026</span></div>
   <div><b>AWS</b><span>Certified Cloud Practitioner, AWS re/Start graduate</span></div>
@@ -194,7 +194,7 @@ footer{background:var(--band);color:#9fb3c8;font-size:14px;padding:0 0 32px}
 <script>
 {
   // ---- Edit your details here ----
-  const LINKEDIN = ""; // paste your LinkedIn profile URL between the quotes
+  const LINKEDIN = "https://www.linkedin.com/in/nusratakter/"; // paste your LinkedIn profile URL between the quotes
 
   const projects = [
     { big: true, kind: "AI agent · My own idea", name: "StudyPath Norway",
@@ -224,8 +224,8 @@ footer{background:var(--band);color:#9fb3c8;font-size:14px;padding:0 0 32px}
       who: "Akter, N. & Nweke, L.O. · Future Generation Computer Systems (Level 2 journal) · First author" },
     { yr: "2026", title: "Improving the Accessibility of Web Tables for Magnifier Users with Annotations and Crumbs",
       who: "Sandnes, F.E., Akter, N. & MacKenzie, I.S. · ICCHP 2026, Springer, pp. 581–591", link: ["DOI", "https://doi.org/10.1007/978-3-032-31308-9_69"] },
-    { yr: "2026", status: "In press", title: "Is It Really AI Generated? Listeners' Perceptions of Human-Made Versus AI-Generated Podcasts",
-      who: "Shah, S.F.A., Akter, N. & Sandnes, F.E. · PETRA 2026, Springer · Featured in OsloMet research news and Digi.no", link: ["Springer", "https://link.springer.com/book/9783032380418"] },
+    { yr: "2026", title: "Is It Really AI Generated? Listeners' Perceptions of Human-Made Versus AI-Generated Podcasts",
+      who: "Shah, S.F.A., Akter, N. & Sandnes, F.E. · PETRA 2026, Springer · Featured in OsloMet research news and Digi.no", link: ["DOI", "https://doi.org/10.1007/978-3-032-38039-5_26"] },
   ];
 
   const jobs = [
