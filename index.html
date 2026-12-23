@@ -38,7 +38,7 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav aria-label="Main"><div class="wrap">
   <a href="#top" style="text-decoration:none"><b>Nusrat Akter</b></a>
-  <div class="links"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <style>
@@ -101,6 +101,30 @@ nav .links a:hover{color:var(--ink)}
   <div><b>AWS</b><span>Certified Cloud Practitioner, AWS re/Start graduate</span></div>
 </div></section>
 
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start}
+.about p{margin:0 0 16px;max-width:64ch}
+.about p:last-child{margin:0}
+.traits{display:grid;gap:14px}
+.trait{padding:18px 20px;border-radius:18px;background:var(--soft)}
+.trait b{display:block;font-size:18px;margin-bottom:4px}
+.trait span{color:var(--muted);font-size:16px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>About me</h2>
+    <p>I'm from Bangladesh, where I took my BSc in Computer Science and Engineering and then spent over two years as a software engineer. I built and supported a government system used by training institutes across the country, and I was often the person between the users and the developers: listening to the problem, finding the cause and making sure it got fixed.</p>
+    <p>In 2022 I moved to Norway for an MSc in Applied Computer and Information Technology at OsloMet, which I completed in 2026 with a specialisation in cloud-based services and operations. My path has followed my curiosity: first cloud, then cybersecurity, then machine learning, and now agentic AI. My thesis brought these together, detecting cyberattacks on a smart grid running in the cloud.</p>
+    <p>Today I work at OsloMet as a teaching assistant and in the PhD office, and I build AI agents in my own time. I'm learning Norwegian and I'm looking for my next role in cloud, DevOps, security or research.</p>
+  </div>
+  <div class="traits">
+    <div class="trait"><b>I learn by building</b><span>I took 150 credits in my master's instead of 120, and I keep doing short courses in AWS, Microsoft and security. New ideas become small projects.</span></div>
+    <div class="trait"><b>I connect people and technology</b><span>From client support in Bangladesh to teaching at OsloMet, I like explaining technical things clearly and turning what people need into something that works.</span></div>
+    <div class="trait"><b>I want tech to help real people</b><span>My favourite projects solve a real problem, like StudyPath, which helps students find their way into Norwegian universities.</span></div>
+  </div>
+</div></section>
 <style>
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
@@ -204,8 +228,8 @@ footer{background:var(--band);color:#9fb3c8;font-size:14px;padding:0 0 32px}
       text: "An AI agent and web app that gives anyone who wants to study in Norway a personal plan: the right deadlines for their situation, tuition and exemptions, English and Norwegian requirements, study permit rules read live from UDI, and matching master's programmes. Every fact comes from verified data with a link to the official source; the AI explains, it never invents. Tested with 40 automated tests, including tests written by acting as real users.",
       tags: ["Python", "Strands Agents", "Amazon Bedrock", "FastAPI", "JavaScript", "pytest", "GitHub Actions"],
       links: [["Code on GitHub", "https://github.com/NusratAnika119/studypath-norway"]] },
-    { kind: "AI agent · AWS hackathon", name: "KarriereAI Fit Checker",
-      text: "Built at the AWS re:Start Agentic AI bootcamp (Dec 2026). The agent ranks jobs by how well they fit a profile, finds missing skills, suggests courses to close the gap and tailors the CV. Deployed on Amazon Bedrock AgentCore.",
+    { kind: "AI agent · AWS hackathon · Team project", name: "KarriereAI Fit Checker",
+      text: "Built in a team of two at the AWS re:Start Agentic AI bootcamp (Dec 2026). The agent ranks jobs by how well they fit a profile, finds missing skills, suggests courses to close the gap and tailors the CV. Deployed on Amazon Bedrock AgentCore.",
       tags: ["Amazon Bedrock AgentCore", "Strands Agents", "Kiro", "Docker", "Python"],
       links: [["Code on GitHub", "https://github.com/NusratAnika119/karriereai-fit-checker"]] },
     { kind: "Master's thesis · Security research", name: "Cyberattack detection for cloud smart grids",
