@@ -126,6 +126,9 @@ nav .links a:hover{color:var(--ink)}
 .pub .yr small{display:block;font-weight:500;color:var(--pink)}
 .pub h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .pub p{margin:0;color:var(--muted);font-size:16px}
+.pub p.find{color:var(--ink);margin-top:8px}
+.pub p.media{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--skybg)}
+.pub p.media b{color:var(--ink);font-weight:600}
 @media(max-width:600px){.pub{grid-template-columns:1fr;gap:6px}}
 </style>
 <section id="research"><div class="wrap">
@@ -225,7 +228,9 @@ footer{background:var(--band);color:#9fb3c8;font-size:14px;padding:0 0 32px}
     { yr: "2026", title: "Improving the Accessibility of Web Tables for Magnifier Users with Annotations and Crumbs",
       who: "Sandnes, F.E., Akter, N. & MacKenzie, I.S. · ICCHP 2026, Springer, pp. 581–591", link: ["DOI", "https://doi.org/10.1007/978-3-032-31308-9_69"] },
     { yr: "2026", title: "Is It Really AI Generated? Listeners' Perceptions of Human-Made Versus AI-Generated Podcasts",
-      who: "Shah, S.F.A., Akter, N. & Sandnes, F.E. · PETRA 2026, Springer · Featured in OsloMet research news and Digi.no", link: ["DOI", "https://doi.org/10.1007/978-3-032-38039-5_26"] },
+      who: "Shah, S.F.A., Akter, N. & Sandnes, F.E. · PETRA 2026, Springer", link: ["DOI", "https://doi.org/10.1007/978-3-032-38039-5_26"],
+      finding: "A listening study with 60 students: in one case, more than half of the listeners believed a fully AI-generated podcast was made with human voices.",
+      media: [["OsloMet research news", "https://www.oslomet.no/forskning/forskningsnyheter/ki-stemmer-kan-lure-mange-podkast-lyttarar"], ["OsloMet on Instagram", "https://www.instagram.com/reel/DhAmrduRy4u/"]] },
   ];
 
   const jobs = [
@@ -274,7 +279,9 @@ footer{background:var(--band);color:#9fb3c8;font-size:14px;padding:0 0 32px}
 
   document.getElementById("pubList").innerHTML = pubs.map((p) => `
     <div class="pub"><div class="yr">${p.yr}${p.status ? `<small>${esc(p.status)}</small>` : ""}</div>
-      <div><h3>${esc(p.title)}</h3><p>${esc(p.who)}${p.link ? ` · ${a(p.link)}` : ""}</p></div></div>`).join("");
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.who)}${p.link ? ` · ${a(p.link)}` : ""}</p>
+        ${p.finding ? `<p class="find">${esc(p.finding)}</p>` : ""}
+        ${p.media ? `<p class="media"><b>In the media</b>${p.media.map(a).join("")}</p>` : ""}</div></div>`).join("");
 
   document.getElementById("jobList").innerHTML = jobs.map((j) => `
     <div class="job"><div class="when">${esc(j.when)}</div><h3>${esc(j.title)}</h3><div class="where">${esc(j.where)}</div>
