@@ -9,8 +9,8 @@ My personal portfolio: cloud, DevOps, security research and agentic AI projects.
 | File | What it is |
 |---|---|
 | `index.html` | The whole site (one page, no build step) |
-| `photo.jpg` | My photo (add your own; if it's missing, the "NA" picture shows) |
-| `cv.pdf` | My CV for the "Download CV" button (add your own) |
+| `photo.jpg` | My photo |
+| `cv.pdf` | My CV for the "Download CV" button |
 
 ## Update the site
 
