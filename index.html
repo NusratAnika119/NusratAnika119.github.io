@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nusrat Akter · Cloud, Security and AI</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a cloud and DevOps engineer and security researcher. Visitors read a short profile, browse project cards with links to code, see peer-reviewed publications, work experience, education, certifications and skills, and find contact links. Warm beige and coffee-brown layout with serif headings, an arch-framed portrait and fine line ornaments, like an elegant personal resume site.">
-<meta name="description" content="Nusrat Akter: cloud and DevOps engineer, security researcher and builder of agentic AI apps, based in Oslo. MSc OsloMet, AWS certified.">
+<meta name="claude:search" content="A one-page personal portfolio website for a cloud and DevOps engineer and AI and security researcher. Visitors read a short profile, browse project cards with links to code, see peer-reviewed publications, work experience, education, certifications and skills, and find contact links. Warm beige and coffee-brown layout with serif headings, an arch-framed portrait and fine line ornaments, like an elegant personal resume site.">
+<meta name="description" content="Nusrat Akter: cloud and DevOps engineer, AI and security researcher and builder of agentic AI apps, based in Oslo. MSc OsloMet, AWS certified.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,8 +69,8 @@ nav .links a:hover{color:var(--ink)}
 <header class="hero" id="top"><div class="wrap">
   <div>
     <h1>Hi, I'm <strong>Nusrat Akter</strong></h1>
-    <p class="role">Cloud &amp; DevOps engineer · Security researcher · Building agentic AI</p>
-    <p class="lead">I design and run cloud systems on AWS and Kubernetes, research how to detect cyberattacks on critical infrastructure, and build AI agents that help people with real problems. MSc from OsloMet, AWS certified, based in Oslo.</p>
+    <p class="role">Cloud &amp; DevOps engineer · AI &amp; security researcher · Building agentic AI</p>
+    <p class="lead">I started as a software engineer in Bangladesh, building and supporting a government system used by training institutes across the country. At OsloMet I took my MSc in cloud-based services and operations, with a thesis on detecting cyberattacks on a cloud-hosted smart grid, and co-authored Springer papers on AI-generated voices and web accessibility. Now I bring these together: cloud systems, security and AI agents that solve real problems. AWS certified, based in Oslo.</p>
     <div class="btns">
       <a class="btn main" href="#projects">See my projects</a>
       <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -133,22 +133,19 @@ nav .links a:hover{color:var(--ink)}
 </div></section>
 <style>
 .moments{padding-top:0;border-top:0}
-.mgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr);gap:20px;align-items:start}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:20px;align-items:start}
 .mgrid figure{margin:0}
 .mgrid img{width:100%;display:block;border-radius:6px;object-fit:cover}
 .mgrid .wide img{aspect-ratio:3/2}
 .mgrid .tall img{aspect-ratio:4/5}
 .mgrid figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .mgrid figcaption b{display:block;color:var(--ink);font-family:var(--serif);font-size:17px;font-weight:600}
-@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mgrid .wide{grid-column:1/-1}}
 @media(max-width:560px){.mgrid{grid-template-columns:1fr}}
 </style>
 <section class="moments" aria-label="Moments"><div class="wrap">
   <div class="mgrid">
     <figure class="wide"><img src="moment-aws.jpg" alt="Nusrat presenting her agentic AI job-fit agent on a large screen to a room of participants" loading="lazy">
       <figcaption><b>Presenting my agentic AI project</b>AWS re:Start Agentic AI bootcamp, AWS office in Oslo, December 2026</figcaption></figure>
-    <figure class="tall"><img src="moment-grad.jpg" alt="Nusrat holding a rose in front of the OsloMet Department of Computer Science banner" loading="lazy">
-      <figcaption><b>MSc graduate, OsloMet</b>Department of Computer Science, 2026</figcaption></figure>
     <figure class="tall"><img src="moment-team.jpg" alt="Nusrat working on a laptop during a visit to the AWS office in Oslo" loading="lazy">
       <figcaption><b>Hands-on at AWS</b>AWS office visit, Oslo, 2025</figcaption></figure>
   </div>
@@ -202,12 +199,17 @@ nav .links a:hover{color:var(--ink)}
 .side .item{padding:12px 0;border-bottom:1px solid var(--line)}
 .side .item b{display:block;font-weight:600}
 .side .item span{color:var(--muted);font-size:15.5px}
+.gradpic{margin:0 0 8px;max-width:300px}
+.gradpic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+.gradpic figcaption{margin-top:8px;font-size:14.5px;color:var(--muted)}
 @media(max-width:860px){.two{grid-template-columns:1fr;gap:44px}}
 </style>
 <section id="experience"><div class="wrap two">
   <div><h2>Experience</h2><div id="jobList"></div></div>
   <div class="side">
     <h2>Education</h2>
+    <figure class="gradpic"><img src="moment-grad.jpg" alt="Nusrat holding a rose in front of the OsloMet Department of Computer Science banner" loading="lazy">
+      <figcaption>MSc graduate, OsloMet Department of Computer Science, 2026</figcaption></figure>
     <div id="eduList"></div>
     <h3 style="margin-top:36px">Certifications</h3>
     <div id="certList"></div>
