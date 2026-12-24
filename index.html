@@ -231,20 +231,23 @@ footer{background:var(--band);color:#9fb3c8;font-size:14px;padding:0 0 32px}
     { kind: "AI agent · AWS hackathon · Team project", name: "KarriereAI Fit Checker",
       text: "Built in a team of two at the AWS re:Start Agentic AI bootcamp (Dec 2026). The agent ranks jobs by how well they fit a profile, finds missing skills, suggests courses to close the gap and tailors the CV. Deployed on Amazon Bedrock AgentCore.",
       tags: ["Amazon Bedrock AgentCore", "Strands Agents", "Kiro", "Docker", "Python"],
-      links: [["Code on GitHub", "https://github.com/NusratAnika119/karriereai-fit-checker"]] },
+      links: [] }, // add back when pushed: ["Code on GitHub", "https://github.com/NusratAnika119/karriereai-fit-checker"]
     { kind: "Master's thesis · Security research", name: "Cyberattack detection for cloud smart grids",
       text: "Emulated a 22-node smart grid substation on AWS EC2 and attacked it with DoS, false data injection and traffic mirroring. Applied STRIDE threat modelling, then built a protocol-aware detector: autoencoders on GOOSE and Sampled Values traffic, with conformal prediction for a guaranteed false-alarm rate. Evaluated on 45,000+ labelled samples.",
       tags: ["AWS EC2", "IEC 61850", "Autoencoders", "Conformal prediction", "STRIDE"],
       links: [["Code on GitLab", "https://gitlab.com/Nusrat_Anika/smart-grid-cloud-ids"], ["Dataset on Zenodo", "https://doi.org/10.5281/zenodo.20205619"]] },
-    { kind: "Infrastructure", name: "Replicated MySQL on Kubernetes",
-      text: "A replicated MySQL database deployed as a Kubernetes StatefulSet, with a primary and replicas, persistent storage and stable network identities (OsloMet ACIT4430).",
-      tags: ["Kubernetes", "StatefulSet", "MySQL", "Persistent volumes"],
-      links: [] },
     { kind: "DevOps", name: "Project Canario: Flask CI/CD pipeline",
-      text: "A small online shop in Flask (products, orders, registration, contact) where a sale page is switched on and off with a feature flag, without changing code. A GitLab CI/CD pipeline builds the Docker image, checks the HTML and deploys the container with Docker Compose on a self-configured GitLab Runner.",
-      tags: ["GitLab CI/CD", "Docker", "Docker Compose", "Flask", "Feature flags"],
-      links: [["Code on GitLab", "https://gitlab.cs.oslomet.no/s371103/project-canario"]] },
+      text: "A small online shop in Flask (products, orders, registration, contact) where a sale page is switched on and off with a feature flag, without changing code. A GitLab CI/CD pipeline on a self-configured GitLab Runner builds the Docker image, checks the HTML templates and rolls out the new image as a Docker Swarm service update. The app exposes a Prometheus /metrics endpoint with a request counter.",
+      tags: ["GitLab CI/CD", "Docker", "Docker Swarm", "Flask", "Feature flags", "Prometheus"],
+      links: [["Code on GitHub", "https://github.com/NusratAnika119/project-canario"]] },
   ];
+
+  projects.push({ kind: "Infrastructure as code", name: "Linux development environment",
+      text: "Deploys a full development environment on OpenStack: storage servers with GlusterFS, development, compile and Docker test servers. Terraform creates the servers and one Ansible playbook configures them all, with users, sudo, a developers group and key-based SSH. The workflow was documented on a Kanban board, run three times, and tested by two students acting as junior sysadmins.",
+      tags: ["Terraform", "OpenStack", "Ansible", "GlusterFS", "Docker", "Kanban"],
+      links: [["Code on GitHub", "https://github.com/NusratAnika119/linux-dev-environment"]] });
+  // Large cards first, then the rest; projects without code go last
+  projects.sort((x, y) => (!!y.big - !!x.big) || (!!y.links.length - !!x.links.length));
 
   const pubs = [
     { yr: "2026", status: "Major revision", title: "Protocol-Aware Risk-Calibrated Event Detection in Cloud-Hosted Digital Substations",
