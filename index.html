@@ -226,6 +226,31 @@ nav .links a:hover{color:var(--ink)}
 </div></section>
 
 <style>
+.beyond .bgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+.beyond h3{font-family:var(--serif);font-size:19px;margin:0 0 12px;color:var(--ink)}
+.beyond ul{margin:0;padding:0;list-style:none}
+.beyond li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:16px}
+.beyond li b{color:var(--ink);font-weight:600}
+.hobbies{display:flex;flex-wrap:wrap;gap:10px}
+.hobbies span{background:var(--skybg);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px}
+.beyond .note{color:var(--muted);font-size:15px;margin:16px 0 0}
+@media(max-width:700px){.beyond .bgrid{grid-template-columns:1fr}}
+</style>
+<section class="beyond" id="beyond"><div class="wrap">
+  <h2>Beyond work</h2>
+  <div class="bgrid">
+    <div><h3>Community</h3><ul>
+      <li><b>Fadder (student mentor), OsloMet</b>, autumn 2025: helped new students settle in at study start</li>
+      <li><b>Red Cross language café</b>, Oslo: practising Norwegian and meeting new people</li>
+    </ul></div>
+    <div><h3>What I enjoy</h3>
+      <div class="hobbies"><span>Cooking</span><span>Crafting</span><span>Travelling</span><span>Time with my family and kids</span></div>
+      <p class="note">Cooking and crafting are where I switch off from the screen, and travelling is how I recharge.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
 .contact{background:var(--band);color:#fff;border:0}
 .contact h2{color:#fff;margin-bottom:14px}
 .contact p{color:#e9dcd1;max-width:60ch;margin:0 0 26px}
