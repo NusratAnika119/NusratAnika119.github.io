@@ -294,6 +294,7 @@ nav .links a:hover{color:var(--ink)}
 .cform input::placeholder,.cform textarea::placeholder{color:#b8a091}
 .cform input:focus,.cform textarea:focus{outline:2px solid #e8c9b0;outline-offset:1px;border-color:#e8c9b0}
 .cform .send{width:100%;justify-content:center;cursor:pointer;font:inherit;font-weight:600}
+.fnote:empty{display:none}
 .fnote{margin:0!important;font-size:14px;color:#c9b3a3!important}
 .fnote.err{color:#ffc9b5!important}
 @media(max-width:860px){.contact .cgrid{grid-template-columns:1fr}}
@@ -319,7 +320,7 @@ footer{background:var(--band);color:#c9b3a3;font-size:14px;padding:0 0 32px}
     <label>Subject<input name="subject" placeholder="What's this about?"></label>
     <label>Message *<textarea name="message" rows="5" required placeholder="Your message..."></textarea></label>
     <button type="submit" class="btn main send">Send message</button>
-    <p class="fnote" id="formNote" aria-live="polite">This opens your email app with the message ready to send.</p>
+    <p class="fnote" id="formNote" aria-live="polite"></p>
   </form>
 </div></section>
 <script>
