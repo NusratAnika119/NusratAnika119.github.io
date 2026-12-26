@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nusrat Akter · Cloud, Security and AI</title>
 <meta name="claude:search" content="A one-page personal portfolio website for a cloud and DevOps engineer and AI and security researcher. Visitors read a short profile, browse project cards with links to code, see peer-reviewed publications, work experience, education, certifications and skills, and find contact links. Warm beige and coffee-brown layout with serif headings, an arch-framed portrait and fine line ornaments, like an elegant personal resume site.">
-<meta name="description" content="Nusrat Akter: cloud and DevOps engineer, AI and security researcher and builder of agentic AI apps, based in Oslo. MSc OsloMet, AWS certified.">
+<meta name="description" content="Nusrat Akter: cloud and DevOps engineer, AI and security researcher and builder of agentic AI apps, based in Oslo. MSc OsloMet, AWS Certified Cloud Practitioner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,11 +69,34 @@ nav .links a:hover{color:var(--ink)}
 <header class="hero" id="top"><div class="wrap">
   <div>
     <h1>Hi, I'm <strong>Nusrat Akter</strong></h1>
-    <p class="role">Cloud &amp; DevOps engineer · AI &amp; security researcher · Building agentic AI</p>
-    <p class="lead">I started as a software engineer in Bangladesh, building and supporting a government system used by training institutes across the country. At OsloMet I took my MSc in cloud-based services and operations, with a thesis on detecting cyberattacks on a cloud-hosted smart grid, and co-authored Springer papers on AI-generated voices and web accessibility. Now I bring these together: cloud systems, security and AI agents that solve real problems. AWS certified, based in Oslo.</p>
+    <p class="role" aria-label="Software engineer, MSc in cloud-based services from OsloMet, AWS Certified Cloud Practitioner, published researcher, building AI, cloud and security projects"><span aria-hidden="true"><span id="art">I'm a</span> <span class="typed" id="typed">Software Engineer</span><span class="caret"></span></span></p>
+<style>
+.role{min-height:2.9em}
+.role .typed{color:var(--sky);font-weight:500;border-bottom:2px solid var(--line)}
+.role .caret{display:inline-block;width:2px;height:1.05em;background:var(--sky);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.role .caret{display:none}}
+</style>
+<script>
+(function(){
+  var roles=[["I'm a","Software Engineer"],["I hold an","MSc in Cloud-Based Services, OsloMet"],["I'm an","AWS Certified Cloud Practitioner"],["I'm a","Published Researcher"],["I build","AI, Cloud & Security Projects"]];
+  var el=document.getElementById("typed"), art=document.getElementById("art");
+  if(!el||window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var r=0,i=roles[0][1].length,del=true;
+  function tick(){
+    var full=roles[r][1];
+    if(del){ i--; el.textContent=full.slice(0,i);
+      if(i<=0){ del=false; r=(r+1)%roles.length; art.textContent=roles[r][0]; return setTimeout(tick,350);} return setTimeout(tick,40);}
+    i++; el.textContent=full.slice(0,i);
+    if(i>=full.length){ del=true; return setTimeout(tick,2000);} setTimeout(tick,80);
+  }
+  setTimeout(tick,2200);
+})();
+</script>
+    <p class="lead">I started as a software engineer in Bangladesh, building and supporting a government system used by training institutes across the country. At OsloMet I took my MSc in cloud-based services and operations, with a thesis on detecting cyberattacks on a cloud-hosted smart grid, and co-authored Springer papers on AI-generated voices and web accessibility. Now I bring these together: cloud systems, security and AI agents that solve real problems. AWS Certified Cloud Practitioner, based in Oslo.</p>
     <div class="btns">
       <a class="btn main" href="#projects">See my projects</a>
-      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">View CV</a>
       <a class="btn" href="https://github.com/NusratAnika119" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" id="linkedinBtn" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
     </div>
@@ -133,13 +156,14 @@ nav .links a:hover{color:var(--ink)}
 </div></section>
 <style>
 .moments{padding-top:0;border-top:0}
-.mgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:20px;align-items:start}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr);gap:20px;align-items:start}
 .mgrid figure{margin:0}
 .mgrid img{width:100%;display:block;border-radius:6px;object-fit:cover}
 .mgrid .wide img{aspect-ratio:3/2}
 .mgrid .tall img{aspect-ratio:4/5}
 .mgrid figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .mgrid figcaption b{display:block;color:var(--ink);font-family:var(--serif);font-size:17px;font-weight:600}
+@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mgrid .wide{grid-column:1/-1}}
 @media(max-width:560px){.mgrid{grid-template-columns:1fr}}
 </style>
 <section class="moments" aria-label="Moments"><div class="wrap">
@@ -148,6 +172,8 @@ nav .links a:hover{color:var(--ink)}
       <figcaption><b>Presenting my agentic AI project</b>AWS re:Start Agentic AI bootcamp, AWS office in Oslo, December 2026</figcaption></figure>
     <figure class="tall"><img src="moment-team.jpg" alt="Nusrat working on a laptop during a visit to the AWS office in Oslo" loading="lazy">
       <figcaption><b>Hands-on at AWS</b>AWS office visit, Oslo, 2025</figcaption></figure>
+    <figure class="tall"><img src="moment-amazon.jpg" alt="Nusrat standing in front of the Amazon logo at the AWS office in Oslo" loading="lazy">
+      <figcaption><b>Visiting AWS</b>Amazon office, Oslo, 2025</figcaption></figure>
   </div>
 </div></section>
 
@@ -259,19 +285,58 @@ nav .links a:hover{color:var(--ink)}
 .contact .btn{border-color:#fff;color:#fff}
 .contact .btn.main{background:#e8c9b0;border-color:#e8c9b0;color:#3a2820}
 .contact .mail{display:block;margin-top:18px;color:#e8c9b0;font-size:15px}
+.contact .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.cform{background:#5a4034;border:1px solid #6e5245;border-radius:10px;padding:28px;display:grid;gap:18px}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:grid;gap:8px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#e8c9b0;font-weight:600}
+.cform input,.cform textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:#f5ece4;background:#46322a;border:1px solid #7a5e50;border-radius:8px;padding:12px 14px;width:100%;box-sizing:border-box}
+.cform textarea{resize:vertical;min-height:130px}
+.cform input::placeholder,.cform textarea::placeholder{color:#b8a091}
+.cform input:focus,.cform textarea:focus{outline:2px solid #e8c9b0;outline-offset:1px;border-color:#e8c9b0}
+.cform .send{width:100%;justify-content:center;cursor:pointer;font:inherit;font-weight:600}
+.fnote{margin:0!important;font-size:14px;color:#c9b3a3!important}
+.fnote.err{color:#ffc9b5!important}
+@media(max-width:860px){.contact .cgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.cform .row2{grid-template-columns:1fr}.cform{padding:20px}}
 footer{background:var(--band);color:#c9b3a3;font-size:14px;padding:0 0 32px}
 </style>
-<section class="contact" id="contact"><div class="wrap">
-  <h2>Let's talk</h2>
-  <p>I'm looking for roles in cloud engineering, DevOps, IT operations and security, and research positions, in Norway. I'm happy to hear about projects, jobs or collaborations.</p>
-  <div class="btns">
-    <a class="btn main" href="mailto:nusratanika119@gmail.com">Email me</a>
-    <a class="btn" href="https://github.com/NusratAnika119" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" id="linkedinBtn2" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
-    <a class="btn" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+<section class="contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <h2>Get in touch</h2>
+    <p>Have an opportunity, a question, or just want to say hi? Send me a message and I'll get back to you as soon as I can. I'm looking for roles in cloud engineering, DevOps, IT operations and security, and research positions, in Norway.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/NusratAnika119" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" id="linkedinBtn2" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">View CV</a>
+    </div>
+    <span class="mail">nusratanika119@gmail.com · Oslo, Norway</span>
   </div>
-  <span class="mail">nusratanika119@gmail.com · Oslo, Norway</span>
+  <form class="cform" id="contactForm" novalidate>
+    <div class="row2">
+      <label>Name *<input name="name" required placeholder="Your name" autocomplete="name"></label>
+      <label>Email *<input name="email" type="email" required placeholder="your@email.com" autocomplete="email"></label>
+    </div>
+    <label>Subject<input name="subject" placeholder="What's this about?"></label>
+    <label>Message *<textarea name="message" rows="5" required placeholder="Your message..."></textarea></label>
+    <button type="submit" class="btn main send">Send message</button>
+    <p class="fnote" id="formNote" aria-live="polite">This opens your email app with the message ready to send.</p>
+  </form>
 </div></section>
+<script>
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target, note = document.getElementById("formNote");
+  if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim() || !f.email.checkValidity()) {
+    note.textContent = "Please fill in your name, a valid email and a message.";
+    note.classList.add("err"); return;
+  }
+  note.classList.remove("err");
+  var subject = f.subject.value.trim() || ("Message from " + f.name.value.trim());
+  var body = f.message.value.trim() + "\n\n" + f.name.value.trim() + "\n" + f.email.value.trim();
+  window.location.href = "mailto:nusratanika119@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  note.textContent = "Your email app should open now. If it doesn't, write to nusratanika119@gmail.com.";
+});
+</script>
 <footer><div class="wrap">© <span id="yr"></span> Nusrat Akter</div></footer>
 
 <script>
