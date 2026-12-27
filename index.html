@@ -203,12 +203,15 @@ nav .links a:hover{color:var(--ink)}
 .pub h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .pub p{margin:0;color:var(--muted);font-size:16px}
 .pub p.find{color:var(--ink);margin-top:8px}
+.orcid{margin:-6px 0 22px;color:var(--muted);font-size:16px}
+.orcid a{color:var(--sky);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
 .pub p.media{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--skybg)}
 .pub p.media b{color:var(--ink);font-weight:600}
 @media(max-width:600px){.pub{grid-template-columns:1fr;gap:6px}}
 </style>
 <section id="research"><div class="wrap">
   <h2>Research &amp; publications</h2>
+  <p class="orcid">All my publications on <a href="https://orcid.org/0009-0007-3139-4240" target="_blank" rel="noopener">ORCID 0009-0007-3139-4240 ↗</a></p>
   <div id="pubList"></div>
 </div></section>
 
@@ -308,6 +311,7 @@ footer{background:var(--band);color:#c9b3a3;font-size:14px;padding:0 0 32px}
     <div class="btns">
       <a class="btn" href="https://github.com/NusratAnika119" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" id="linkedinBtn2" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a class="btn" href="https://orcid.org/0009-0007-3139-4240" target="_blank" rel="noopener">ORCID</a>
       <a class="btn" href="cv.pdf" target="_blank" rel="noopener">View CV</a>
     </div>
     <span class="mail">nusratanika119@gmail.com · Oslo, Norway</span>
@@ -375,9 +379,9 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
     { yr: "2026", status: "Major revision", title: "Protocol-Aware Risk-Calibrated Event Detection in Cloud-Hosted Digital Substations",
       who: "Akter, N. & Nweke, L.O. · Future Generation Computer Systems (Level 2 journal) · First author" },
     { yr: "2026", title: "Improving the Accessibility of Web Tables for Magnifier Users with Annotations and Crumbs",
-      who: "Sandnes, F.E., Akter, N. & MacKenzie, I.S. · ICCHP 2026, Springer, pp. 581–591", link: ["DOI", "https://doi.org/10.1007/978-3-032-31308-9_69"] },
+      who: "Sandnes, F.E., Akter, N. & MacKenzie, I.S. · ICCHP 2026, Springer, pp. 581–591", link: ["DOI", "https://doi.org/10.1007/978-3-032-31308-9_69"], link2: ["ResearchGate", "https://www.researchgate.net/publication/410259538_Improving_the_Accessibility_of_Web_Tables_for_Magnifier_Users_with_Annotations_and_Crumbs"] },
     { yr: "2026", title: "Is It Really AI Generated? Listeners' Perceptions of Human-Made Versus AI-Generated Podcasts",
-      who: "Shah, S.F.A., Akter, N. & Sandnes, F.E. · PETRA 2026, Springer", link: ["DOI", "https://doi.org/10.1007/978-3-032-38039-5_26"],
+      who: "Shah, S.F.A., Akter, N. & Sandnes, F.E. · PETRA 2026, Springer", link: ["DOI", "https://doi.org/10.1007/978-3-032-38039-5_26"], link2: ["ResearchGate", "https://www.researchgate.net/publication/418154227_Is_It_Really_AI-generated_Listeners'_Perceptions_of_Human-Made_Versus_AI-generated_Podcasts"],
       finding: "A listening study with 60 students: in one case, more than half of the listeners believed a fully AI-generated podcast was made with human voices.",
       media: [["OsloMet research news", "https://www.oslomet.no/forskning/forskningsnyheter/ki-stemmer-kan-lure-mange-podkast-lyttarar"], ["OsloMet on Instagram", "https://www.instagram.com/reel/DhAmrduRy4u/"]] },
   ];
@@ -428,7 +432,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
 
   document.getElementById("pubList").innerHTML = pubs.map((p) => `
     <div class="pub"><div class="yr">${p.yr}${p.status ? `<small>${esc(p.status)}</small>` : ""}</div>
-      <div><h3>${esc(p.title)}</h3><p>${esc(p.who)}${p.link ? ` · ${a(p.link)}` : ""}</p>
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.who)}${p.link ? ` · ${a(p.link)}` : ""}${p.link2 ? ` · ${a(p.link2)}` : ""}</p>
         ${p.finding ? `<p class="find">${esc(p.finding)}</p>` : ""}
         ${p.media ? `<p class="media"><b>In the media</b>${p.media.map(a).join("")}</p>` : ""}</div></div>`).join("");
 
