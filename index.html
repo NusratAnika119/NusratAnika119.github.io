@@ -353,6 +353,11 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
   const LINKEDIN = "https://www.linkedin.com/in/nusratakter/"; // paste your LinkedIn profile URL between the quotes
 
   const projects = [
+    { big: true, kind: "Master's thesis · Security research · OsloMet 2026", name: "Cyberattack detection for cloud smart grids",
+      text: "I deployed the SGSim digital substation emulator (Holik et al., NTNU) on AWS EC2, the first time it has run in the cloud, and attacked it with denial of service, false data injection and traffic mirroring. STRIDE rated false data injection as Critical. I then built a protocol-aware detector: denoising autoencoders on GOOSE and Sampled Values traffic, with two-stage conformal calibration and Simes fusion for a guaranteed false-alarm rate. On 45,334 labelled windows from 25 captures it stayed within the false-alarm budget at 0.1% and 0.5%, and detected all three attacks in under 0.1 seconds. The journal paper is under major revision at Future Generation Computer Systems.",
+      tags: ["AWS EC2", "IEC 61850", "Mininet", "Autoencoders", "Conformal prediction", "STRIDE", "Python"],
+      video: "thesis-explainer.mp4", poster: "thesis-explainer.jpg", videoLabel: "Video explainer of the thesis: testbed, attacks, detector and results",
+      links: [["Code on GitLab", "https://gitlab.com/Nusrat_Anika/smart-grid-cloud-ids"], ["Dataset on Zenodo", "https://doi.org/10.5281/zenodo.20205619"]] },
     { big: true, kind: "AI agent · My own idea", name: "StudyPath Norway",
       text: "An AI agent and web app that gives anyone who wants to study in Norway a personal plan: the right deadlines for their situation, tuition and exemptions, English and Norwegian requirements, study permit rules read live from UDI, and matching master's programmes. Every fact comes from verified data with a link to the official source; the AI explains, it never invents. Tested with 40 automated tests, including tests written by acting as real users.",
       tags: ["Python", "Strands Agents", "Amazon Bedrock", "FastAPI", "JavaScript", "pytest", "GitHub Actions"],
@@ -366,10 +371,6 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
       text: "Built in a team of two at the AWS re:Start Agentic AI bootcamp (Dec 2026). The agent ranks jobs by how well they fit a profile, finds missing skills, suggests courses to close the gap and tailors the CV. Deployed on Amazon Bedrock AgentCore.",
       tags: ["Amazon Bedrock AgentCore", "Strands Agents", "Kiro", "Docker", "Python"],
       links: [] }, // add back when pushed: ["Code on GitHub", "https://github.com/NusratAnika119/karriereai-fit-checker"]
-    { kind: "Master's thesis · Security research", name: "Cyberattack detection for cloud smart grids",
-      text: "Emulated a 22-node smart grid substation on AWS EC2 and attacked it with DoS, false data injection and traffic mirroring. Applied STRIDE threat modelling, then built a protocol-aware detector: autoencoders on GOOSE and Sampled Values traffic, with conformal prediction for a guaranteed false-alarm rate. Evaluated on 45,000+ labelled samples.",
-      tags: ["AWS EC2", "IEC 61850", "Autoencoders", "Conformal prediction", "STRIDE"],
-      links: [["Code on GitLab", "https://gitlab.com/Nusrat_Anika/smart-grid-cloud-ids"], ["Dataset on Zenodo", "https://doi.org/10.5281/zenodo.20205619"]] },
     { kind: "DevOps", name: "Project Canario: Flask CI/CD pipeline",
       text: "A small online shop in Flask (products, orders, registration, contact) where a sale page is switched on and off with a feature flag, without changing code. A GitLab CI/CD pipeline on a self-configured GitLab Runner builds the Docker image, checks the HTML templates and rolls out the new image as a Docker Swarm service update. The app exposes a Prometheus /metrics endpoint with a request counter.",
       tags: ["GitLab CI/CD", "Docker", "Docker Swarm", "Flask", "Feature flags", "Prometheus"],
