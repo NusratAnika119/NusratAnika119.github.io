@@ -187,6 +187,7 @@ nav .links a:hover{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .chips span{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--skybg);color:var(--ink)}
 .card .go{display:flex;flex-wrap:wrap;gap:16px;font-weight:600;font-size:15.5px}
+.card video.demo{width:100%;max-width:960px;border-radius:6px;border:1px solid var(--line);background:#000;display:block}
 .card .soon{color:var(--muted);font-weight:500}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
@@ -359,6 +360,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
     { big: true, kind: "Kubernetes · DevOps · Personal project", name: "Replicated MySQL on Kubernetes",
       text: "A self-healing database platform built from zero with one command: a 3-pod MySQL 8.4 StatefulSet with GTID replication, a FastAPI app that writes to the primary and reads from the replicas, Prometheus and Grafana with a dashboard as code, Loki logging, and Velero plus nightly dumps to S3 storage. I deleted pods, drained a node, scaled the database and deleted the whole namespace: reads kept working when the primary went down, and the full restore took about 2–3 minutes. Rebuilt from zero three times, about 7.5 minutes each, all 10 smoke tests passing. Inspired by an OsloMet course project.",
       tags: ["Kubernetes", "MySQL", "Helm", "Prometheus", "Grafana", "Loki", "Velero", "FastAPI", "Bash"],
+      video: "kubernetes-failover-demo.mp4", poster: "kubernetes-failover-demo.jpg", videoLabel: "69-second demo: deleting the primary MySQL pod during live traffic",
       links: [["Code on GitHub", "https://github.com/NusratAnika119/kubernetes-replicated-mysql"]] },
     { kind: "AI agent · AWS hackathon · Team project", name: "KarriereAI Fit Checker",
       text: "Built in a team of two at the AWS re:Start Agentic AI bootcamp (Dec 2026). The agent ranks jobs by how well they fit a profile, finds missing skills, suggests courses to close the gap and tailors the CV. Deployed on Amazon Bedrock AgentCore.",
@@ -437,6 +439,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
   document.getElementById("projectList").innerHTML = projects.map((p) => `
     <article class="card${p.big ? " big" : ""}">
       <span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+      ${p.video ? `<video class="demo" src="${p.video}" poster="${p.poster}" controls muted playsinline preload="none" aria-label="${esc(p.videoLabel)}"></video>` : ""}
       ${chips(p.tags)}
       <div class="go">${p.links.length ? p.links.map(a).join("") : `<span class="soon">Code coming soon</span>`}</div>
     </article>`).join("");
