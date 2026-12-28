@@ -23,7 +23,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 section{padding:72px 0;border-top:1px solid var(--line)}
 .muted{color:var(--muted)}
 p,li{text-wrap:pretty}
-.card p{max-width:78ch}
+.card .txt{display:flex;flex-direction:column;gap:12px}
+.card.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.card.media video.demo{width:100%}
+@media(max-width:1000px){.card.media{grid-template-columns:1fr}}
 @media(min-width:640px){.hero p.lead,#about p,.card p,.pub p,.beyond .note,.contact p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -209,7 +212,7 @@ nav .menu svg{width:18px;height:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .chips span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--skybg);color:var(--ink)}
 .card .go{display:flex;flex-wrap:wrap;gap:16px;font-weight:600;font-size:16px}
-.card video.demo{width:100%;max-width:960px;border-radius:6px;border:1px solid var(--line);background:#000;display:block}
+.card video.demo{width:100%;border-radius:6px;border:1px solid var(--line);background:#000;display:block}
 .card .soon{color:var(--muted);font-weight:500}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
@@ -251,7 +254,10 @@ nav .menu svg{width:18px;height:18px}
 .side .item{padding:12px 0;border-bottom:1px solid var(--line)}
 .side .item b{display:block;font-weight:600}
 .side .item span{color:var(--muted);font-size:16px}
-.gradpic{margin:0 0 8px;max-width:300px}
+.gradpic{margin:0 0 8px;max-width:260px}
+.certrow{margin-top:48px}
+.certrow .side h3{font-size:24px}
+@media(max-width:860px){.certrow{margin-top:36px}}
 .gradpic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
 .gradpic figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 @media(max-width:860px){.two{grid-template-columns:1fr;gap:44px}}
@@ -263,11 +269,11 @@ nav .menu svg{width:18px;height:18px}
     <figure class="gradpic"><img src="moment-grad.jpg" alt="Nusrat holding a rose in front of the OsloMet Department of Computer Science banner" loading="lazy">
       <figcaption>MSc graduate, OsloMet Department of Computer Science, 2026</figcaption></figure>
     <div id="eduList"></div>
-    <h3 style="margin-top:36px">Certifications</h3>
-    <div id="certList"></div>
-    <h3 style="margin-top:36px">Courses</h3>
-    <div id="courseList"></div>
   </div>
+</div>
+<div class="wrap two certrow">
+  <div class="side"><h3>Certifications</h3><div id="certList"></div></div>
+  <div class="side"><h3>Courses</h3><div id="courseList"></div></div>
 </div></section>
 
 <style>
@@ -380,7 +386,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
       tags: ["AWS EC2", "IEC 61850", "Mininet", "Autoencoders", "Conformal prediction", "STRIDE", "Python"],
       video: "thesis-explainer.mp4", poster: "thesis-explainer.jpg", videoLabel: "Video explainer of the thesis: testbed, attacks, detector and results",
       links: [["Code on GitLab", "https://gitlab.com/Nusrat_Anika/smart-grid-cloud-ids"], ["Dataset on Zenodo", "https://doi.org/10.5281/zenodo.20205619"]] },
-    { big: true, kind: "AI agent · My own idea", name: "StudyPath Norway",
+    { kind: "AI agent · My own idea", name: "StudyPath Norway",
       text: "An AI agent and web app that gives anyone who wants to study in Norway a personal plan: the right deadlines for their situation, tuition and exemptions, English and Norwegian requirements, study permit rules read live from UDI, and matching master's programmes. Every fact comes from verified data with a link to the official source; the AI explains, it never invents. Tested with 40 automated tests, including tests written by acting as real users.",
       tags: ["Python", "Strands Agents", "Amazon Bedrock", "FastAPI", "JavaScript", "pytest", "GitHub Actions"],
       links: [["Code on GitHub", "https://github.com/NusratAnika119/studypath-norway"]] },
@@ -460,11 +466,13 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
   const chips = (list) => `<div class="chips">${list.map((t) => `<span>${esc(t)}</span>`).join("")}</div>`;
 
   document.getElementById("projectList").innerHTML = projects.map((p) => `
-    <article class="card${p.big ? " big" : ""}">
-      <span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+    <article class="card${p.big ? " big" : ""}${p.video ? " media" : ""}">
+      <div class="txt">
+        <span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+        ${chips(p.tags)}
+        <div class="go">${p.links.length ? p.links.map(a).join("") : `<span class="soon">Code coming soon</span>`}</div>
+      </div>
       ${p.video ? `<video class="demo" src="${p.video}" poster="${p.poster}" controls muted playsinline preload="none" aria-label="${esc(p.videoLabel)}"></video>` : ""}
-      ${chips(p.tags)}
-      <div class="go">${p.links.length ? p.links.map(a).join("") : `<span class="soon">Code coming soon</span>`}</div>
     </article>`).join("");
 
   document.getElementById("pubList").innerHTML = pubs.map((p) => `
